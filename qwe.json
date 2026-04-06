@@ -1,0 +1,3444 @@
+type BeneficiariesResponse struct {
+  Data
+  struct {
+  NaturalPersonList []struct {
+  PhysicalID
+  string
+  `
+  json: "physicalId"
+  `
+  TaxNumber
+  string
+  `
+  json: "taxNumber"
+  `
+  FirstNameRu
+  string
+  `
+  json: "firstNameRu"
+  `
+  FirstNameEn
+  string
+  `
+  json: "firstNameEn"
+  `
+  PatronymicRu
+  string
+  `
+  json: "patronymicRu"
+  `
+  PatronymicEn
+  string
+  `
+  json: "patronymicEn"
+  `
+  LastNameRu
+  string
+  `
+  json: "lastNameRu"
+  `
+  LastNameEn
+  string
+  `
+  json: "lastNameEn"
+  `
+  Nationality
+  string
+  `
+  json: "nationality"
+  `
+  DateOfBirth
+  time.Time
+  `
+  json: "dateOfBirth"
+  `
+} `json: "naturalPersonList"`
+LegalEntityList []struct {
+Name    string `json: "name"`
+Country struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json:"country"`
+Address            string `json: "address"`
+PhoneNumber        string `json: "phoneNumber"`
+FaxNumber          string `json: "faxNumber"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+StatisticalNumber  string `json: "statisticalNumber"`
+} `json: "legalEntityList"`
+CompanyList []struct {
+Activities struct {
+KindOfActivityList []struct {
+Industry struct {
+Name    string `json:"name"`
+Code    string `json: "code"`
+Group   string `json: "group"`
+Country string `json: "country"`
+} `json: "industry"`
+IsMain   bool `json: "isMain"`
+IsActual bool `json: "isActual"`
+} `json: "kindOfActivityList"`
+TradeName                string `json: "tradeName"`
+KindOfActivitiesRmspList []struct {
+Industry struct {
+Name    string `json:"name"`
+Code    string `json: "code"`
+Group   string `json: "group"`
+Country string `json: "country"`
+} `json: "industry"`
+IsInnovation bool `json: "isInnovation"`
+} `json:"kindOfActivitiesRmspList"`
+} `json: "activities"`
+Addresses struct {
+AddressList []struct {
+AddressType       string    `json: "addressType"`
+AddressUpdateDate time.Time `json: "addressUpdateDate"`
+AddressTypeCode   string    `json: "addressTypeCode"`
+CountryCode       string    `json: "countryCode"`
+KladrCode         string    `json: "kladrCode"`
+PostCode          string    `json: "postCode"`
+Region            struct {
+Name                string `json: "name"`
+Code                string `json: "code"`
+FederalDistrictCode struct {
+Name    string `json: "name"`
+Code    int    `json: "code"`
+Country string `json: "country"`
+} `json: "federalDistrictCode"`
+} `json: "region"`
+District           string    `json: "district"`
+City               string    `json: "city"`
+Street             string    `json: "street"`
+StreetShort        string    `json: "streetShort"`
+HouseNumber        string    `json:"houseNumber"`
+Housing            string    `json: "housing"`
+Flat               string    `json: "flat"`
+HouseFull          string    `json: "houseFull"`
+IsOwned            bool      `json: "isOwned"`
+FalseAddressReason string    `json: "falseAddressReason"`
+FalseAddressGRN    string    `json: "falseAddressGRN"`
+FalseAddressDate   time.Time `json: "falseAddressDate"`
+IsMassAddressFTS   bool      `json: "isMassAddressFTS"`
+} `json: "addressList"`
+AddressHistoryFromEgrul []struct {
+FromDate              time.Time `json: "fromDate"`
+TillDate              time.Time `json: "tillDate"`
+Address               string    `json: "address"`
+IsAddressFalse        bool      `json: "isAddressFalse"`
+FalseAddressBeginDate time.Time `json: "falseAddressBeginDate"`
+FalseAddressEndDate   time.Time `json: "falseAddressEndDate"`
+IsMassAddressFTS      bool      `json: "isMassAddressFTS"`
+MassTillDate          time.Time `json: "massTillDate"`
+} `json: "addressHistoryFromEgrul"`
+AddressHistoryFromStat []struct {
+Year      int       `json: "year"`
+BeginDate time.Time `json: "beginDate"`
+EndDate   time.Time `json: "endDate"`
+Address   string    `json: "address"`
+} `json: "addressHistoryFromStat"`
+} `json:"addresses"`
+AffiliatedCompanies struct {
+AffUnderAdministrationList []struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+Name     string `json: "name"`
+Code     int    `json: "code"`
+IsActive bool   `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+Name      string `json: "name"`
+Code      int    `json: "code"`
+ShortName string `json: "shortName"`
+Branch    bool   `json:"branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json:"primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+} `json: "affUnderAdministrationList"`
+AffToManagersSharesByNaturalPersonsList []struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode   string `json: "taxRegistrationReasonCode"`
+AffiliatedNaturalPersonList []struct {
+PhysicalID       string    `json: "physicalId"`
+TaxNumber        string    `json: "taxNumber"`
+FirstNameRu      string    `json: "firstNameRu"`
+FirstNameEn      string    `json: "firstNameEn"`
+PatronymicRu     string    `json: "patronymicRu"`
+PatronymicEn     string    `json: "patronymicEn"`
+LastNameRu       string    `json: "lastNameRu"`
+LastNameEn       string    `json: "lastNameEn"`
+Nationality      string    `json: "nationality"`
+DateOfBirth      time.Time `json:"dateOfBirth"`
+ManagerPositions []struct {
+Name                    string `json: "name"`
+Code                    int    `json: "code"`
+ManagementPositionGroup struct {
+Name          string `json: "name"`
+Code          int    `json: "code"`
+PositionLevel int    `json: "positionLevel"`
+} `json: "managementPositionGroup"`
+} `json:"managerPositions"`
+ContributionPercent int `json: "contributionPercent"`
+} `json: "affiliatedNaturalPersonList"`
+} `json: "affToManagersSharesByNaturalPersonsList"`
+AffToManagingCompanyList []struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+AffiliatedCompanyList     []struct {
+CaptionName       string `json: "captionName"`
+ShortName         string `json: "shortName"`
+InternationalName string `json: "internationalName"`
+Country           struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json:"statisticalNumber"`
+LegalForm         struct {
+ShortName string `json:"shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json:"companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+ContributionPercent       int    `json: "contributionPercent"`
+} `json: "affiliatedCompanyList"`
+} `json: "affToManagingCompanyList"`
+AffToShareholdersLegalPersonsList []struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+AffiliatedCompanyList     []struct {
+CaptionName       string `json: "captionName"`
+ShortName         string `json: "shortName"`
+InternationalName string `json: "internationalName"`
+Country           struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json:"statisticalNumber"`
+LegalForm         struct {
+ShortName string `json:"shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json:"companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+ContributionPercent       int    `json: "contributionPercent"`
+} `json: "affiliatedCompanyList"`
+AffiliatedLegalEntityList []struct {
+Name    string `json: "name"`
+Country struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json:"country"`
+Address             string `json: "address"`
+PhoneNumber         string `json: "phoneNumber"`
+FaxNumber           string `json: "faxNumber"`
+TaxNumber           string `json: "taxNumber"`
+RegistrationNumber  string `json: "registrationNumber"`
+StatisticalNumber   string `json: "statisticalNumber"`
+ContributionPercent int    `json: "contributionPercent"`
+} `json: "affiliatedLegalEntityList"`
+} `json: "affToShareholdersLegalPersonsList"`
+AffToLiquidatorOrBankruptcyAdminList []struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode   string `json: "taxRegistrationReasonCode"`
+AffiliatedNaturalPersonList []struct {
+PhysicalID       string    `json: "physicalId"`
+TaxNumber        string    `json: "taxNumber"`
+FirstNameRu      string    `json: "firstNameRu"`
+FirstNameEn      string    `json: "firstNameEn"`
+PatronymicRu     string    `json: "patronymicRu"`
+PatronymicEn     string    `json: "patronymicEn"`
+LastNameRu       string    `json: "lastNameRu"`
+LastNameEn       string    `json: "lastNameEn"`
+Nationality      string    `json: "nationality"`
+DateOfBirth      time.Time `json:"dateOfBirth"`
+ManagerPositions []struct {
+ManagementPositionGroup struct {
+PositionLevel int `json:"positionLevel"`
+} `json: "managementPositionGroup"`
+} `json: "managerPositions"`
+ContributionPercent int `json: "contributionPercent"`
+} `json: "affiliatedNaturalPersonList"`
+} `json: "affToLiquidatorOrBankruptcyAdminList"`
+} `json: "affiliatedCompanies"`
+ArbitrageStatisticByArray struct {
+ArbitrationStatistics []struct {
+Year                        int    `json: "year"`
+ArbitrageSideCommonType     string `json: "arbitrageSideCommonType"`
+ArbitrageSideCommonTypeCode string `json: "arbitrageSideCommonTypeCode"`
+ArbitrageCaseType           string `json: "arbitrageCaseType"`
+ArbitrageCaseStatus         string `json: "arbitrageCaseStatus"`
+ArbitrageCaseStatusCode     string `json: "arbitrageCaseStatusCode"`
+Outcome                     string `json: "outcome"`
+CaseCount                   int    `json: "caseCount"`
+CaseSum                     int    `json: "caseSum"`
+} `json: "arbitrationStatistics"`
+} `json: "arbitrageStatisticByArray"`
+Auditors struct {
+LegalEntityList []struct {
+Name    string `json: "name"`
+Country struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json:"country"`
+Address                                      string `json: "address"`
+PhoneNumber                                  string `json: "phoneNumber"`
+FaxNumber                                    string `json: "faxNumber"`
+TaxNumber                                    string `json: "taxNumber"`
+RegistrationNumber                           string `json: "registrationNumber"`
+StatisticalNumber                            string `json: "statisticalNumber"`
+AuditedFinancialAccountsYearList             []int  `json: "auditedFinancialAccountsYearList"`
+AuditedConsolidatedFinancialAccountsYearList []int  `json: "auditedConsolidatedFinancialAccountsYearList"`
+} `json:"legalEntityList"`
+CompanyList []struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode                    string `json: "taxRegistrationReasonCode"`
+AuditedFinancialAccountsYearList             []int  `json: "auditedFinancialAccountsYearList"`
+AuditedConsolidatedFinancialAccountsYearList []int  `json: "auditedConsolidatedFinancialAccountsYearList"`
+} `json:"companyList"`
+} `json: "auditors"`
+Balances struct {
+BalanceSheetList []struct {
+AccountClosingDate time.Time `json: "accountClosingDate"`
+ModelType          string    `json: "modelType"`
+Currency           struct {
+Name         string `json: "name"`
+Code         int    `json: "code"`
+CurrencyCode string `json: "currencyCode"`
+ShortName    string `json: "shortName"`
+} `json: "currency"`
+Consolidation         bool `json: "consolidation"`
+BalanceSheetValueList []struct {
+Item struct {
+Name     string `json:"name"`
+Code     int    `json: "code"`
+CodeLine string `json: "codeLine"`
+Item     string `json: "item"`
+Form     int    `json: "form"`
+SortID   int    `json: "sortId"`
+} `json: "item"`
+Value int `json: "value"`
+} `json: "balanceSheetValueList"`
+Model int `json: "model"`
+} `json: "balanceSheetList"`
+} `json: "balances"`
+BankruptcyMessages struct {
+AnnouncementList []struct {
+Number     string    `json: "number"`
+Date       time.Time `json: "date"`
+Text       string    `json: "text"`
+Type       string    `json: "type"`
+SourceName string    `json: "sourceName"`
+} `json: "announcementList"`
+} `json: "bankruptcyMessages"`
+BankruptcyPrognosis struct {
+CellOfTableList []struct {
+Bankruptcy struct {
+Name          string `json:"name"`
+StandardValue int    `json: "standardValue"`
+ShortName     string `json: "shortName"`
+} `json:"bankruptcy"`
+Year  string `json: "year"`
+Value int    `json: "value"`
+} `json:"cellOfTableList"`
+Conclusion struct {
+FullText  string `json:"fullText"`
+ShortText string `json: "shortText"`
+} `json: "conclusion"`
+} `json: "bankruptcyPrognosis"`
+Banks struct {
+BankList []struct {
+Bic             string `json: "bic"`
+Organization    string `json: "organization"`
+BranchBank      string `json: "branchBank"`
+Address         string `json: "address"`
+Phones          string `json: "phones"`
+BankAccountList []struct {
+AccountNumber string `json: "accountNumber"`
+AccountType   string `json: "accountType"`
+} `json:"bankAccountList"`
+CompanyInfo struct {
+CompanyID          string `json:"companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+} `json: "companyInfo"`
+} `json: "bankList"`
+AdditionalInfoBankList []struct {
+Name string `json: "name"`
+Code int    `json: "code"`
+} `json:"additionalInfoBankList"`
+} `json: "banks"`
+DecisionsAboutSuspendedBankAccounts struct {
+IsDataExists                            bool      `json: "isDataExists"`
+IsDecisionsExist                        bool      `json: "isDecisionsExist"`
+LastUpdateDate                          time.Time `json:"lastUpdateDate"`
+DecisionsAboutSuspendedBankAccountsList []struct {
+DecisionNumber                  string    `json: "decisionNumber"`
+DecisionDate                    time.Time `json: "decisionDate"`
+TaxAuthorityCode                string    `json: "taxAuthorityCode"`
+TaxAuthorityCodeDescription     string    `json: "taxAuthorityCodeDescription"`
+BaseCode                        string    `json: "baseCode"`
+BaseCodeDescription             string    `json: "baseCodeDescription"`
+NameOfBank                      string    `json: "nameOfBank"`
+BicOfBank                       string    `json: "bicOfBank"`
+DateAndTimeOfPlacingInformation time.Time `json: "dateAndTimeOfPlacingInformation"`
+} `json: "decisionsAboutSuspendedBankAccountsList"`
+} `json: "decisionsAboutSuspendedBankAccounts"`
+BankBalanceCoefficients struct {
+MainPhrase            string `json: "mainPhrase"`
+BankBalanceReportList []struct {
+Name         string `json: "name"`
+Normativ     string `json: "normativ"`
+SheetDate    string `json: "sheetDate"`
+PreviousDate string `json: "previousDate"`
+Sign         int    `json: "sign"`
+} `json: "bankBalanceReportList"`
+} `json: "bankBalanceCoefficients"`
+BankGuarantees struct {
+AsBankGuarantorStatisticList []struct {
+Year     int `json: "year"`
+Count    int `json: "count"`
+PriceRUB int `json: "priceRUB"`
+} `json: "asBankGuarantorStatisticList"`
+AsSupplierStatisticList []struct {
+Year     int `json: "year"`
+Count    int `json: "count"`
+PriceRUB int `json: "priceRUB"`
+} `json: "asSupplierStatisticList"`
+AsCustomerStatisticList []struct {
+Year     int `json: "year"`
+Count    int `json: "count"`
+PriceRUB int `json: "priceRUB"`
+} `json: "asCustomerStatisticList"`
+BankGuaranteeList []struct {
+RowNumber          int       `json: "rowNumber"`
+RegistrationNumber string    `json: "registrationNumber"`
+BeginDate          time.Time `json: "beginDate"`
+EndDate            time.Time `json: "endDate"`
+Currency           string    `json: "currency"`
+AmountCurrency     int       `json: "amountCurrency"`
+AmountRUB          int       `json: "amountRUB"`
+BankGuarantors     struct {
+CompanyList []struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+} `json: "companyList"`
+LegalEntityList []struct {
+Name    string `json: "name"`
+Country struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json:"country"`
+Address            string `json: "address"`
+PhoneNumber        string `json: "phoneNumber"`
+FaxNumber          string `json: "faxNumber"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+StatisticalNumber  string `json: "statisticalNumber"`
+} `json: "legalEntityList"`
+} `json: "bankGuarantors"`
+Suppliers struct {
+CompanyList []struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+} `json: "companyList"`
+LegalEntityList []struct {
+Name    string `json: "name"`
+Country struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json:"country"`
+Address            string `json: "address"`
+PhoneNumber        string `json: "phoneNumber"`
+FaxNumber          string `json: "faxNumber"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+StatisticalNumber  string `json: "statisticalNumber"`
+} `json: "legalEntityList"`
+} `json: "suppliers"`
+Customers struct {
+CustomerCompanyList []struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+} `json: "customerCompanyList"`
+CustomerLegalEntityList []struct {
+Name    string `json: "name"`
+Country struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json:"country"`
+Address            string `json: "address"`
+PhoneNumber        string `json: "phoneNumber"`
+FaxNumber          string `json: "faxNumber"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+StatisticalNumber  string `json: "statisticalNumber"`
+} `json: "customerLegalEntityList"`
+} `json: "customers"`
+} `json:"bankGuaranteeList"`
+} `json: "bankGuarantees"`
+BaseCompanyInfo struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json:"taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json:"status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json:"legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+} `json: "baseCompanyInfo"`
+Beneficiaries     string `json: "beneficiaries"`
+BeneficiaryShares struct {
+BeneficiaryNaturalPersonList []struct {
+PhysicalID             string    `json: "physicalId"`
+TaxNumber              string    `json: "taxNumber"`
+FirstNameRu            string    `json: "firstNameRu"`
+FirstNameEn            string    `json: "firstNameEn"`
+PatronymicRu           string    `json: "patronymicRu"`
+PatronymicEn           string    `json: "patronymicEn"`
+LastNameRu             string    `json: "lastNameRu"`
+LastNameEn             string    `json: "lastNameEn"`
+Nationality            string    `json: "nationality"`
+DateOfBirth            time.Time `json:"dateOfBirth"`
+BeneficiaryShareValues struct {
+ShareDirectText     string `json:"shareDirectText"`
+ShareDirectDouble   int    `json: "shareDirectDouble"`
+ShareIndirectText   string `json: "shareIndirectText"`
+ShareIndirectDouble int    `json: "shareIndirectDouble"`
+ShareFactText       string `json: "shareFactText"`
+ShareFactDouble     int    `json: "shareFactDouble"`
+} `json: "beneficiaryShareValues"`
+} `json: "beneficiaryNaturalPersonList"`
+BeneficiaryLegalEntityList []struct {
+Name    string `json: "name"`
+Country struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json:"country"`
+Address                string `json: "address"`
+PhoneNumber            string `json: "phoneNumber"`
+FaxNumber              string `json: "faxNumber"`
+TaxNumber              string `json: "taxNumber"`
+RegistrationNumber     string `json: "registrationNumber"`
+StatisticalNumber      string `json: "statisticalNumber"`
+BeneficiaryShareValues struct {
+ShareDirectText     string `json: "shareDirectText"`
+ShareDirectDouble   int    `json: "shareDirectDouble"`
+ShareIndirectText   string `json: "shareIndirectText"`
+ShareIndirectDouble int    `json: "shareIndirectDouble"`
+ShareFactText       string `json:"shareFactText"`
+ShareFactDouble     int    `json: "shareFactDouble"`
+} `json: "beneficiaryShareValues"`
+} `json: "beneficiaryLegalEntityList"`
+BeneficiaryCompanyList []struct {
+BeneficiaryShareValues struct {
+ShareDirectText     string `json:"shareDirectText"`
+ShareDirectDouble   int    `json: "shareDirectDouble"`
+ShareIndirectText   string `json: "shareIndirectText"`
+ShareIndirectDouble int    `json: "shareIndirectDouble"`
+ShareFactText       string `json: "shareFactText"`
+ShareFactDouble     int    `json: "shareFactDouble"`
+} `json: "beneficiaryShareValues"`
+BaseCompanyInfo struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+} `json: "baseCompanyInfo"`
+} `json: "beneficiaryCompanyList"`
+BeneficiaryOtherList []struct {
+Name                   string `json: "name"`
+BeneficiaryShareValues struct {
+ShareDirectText     string `json: "shareDirectText"`
+ShareDirectDouble   int    `json: "shareDirectDouble"`
+ShareIndirectText   string `json: "shareIndirectText"`
+ShareIndirectDouble int    `json: "shareIndirectDouble"`
+ShareFactText       string `json: "shareFactText"`
+ShareFactDouble     int    `json: "shareFactDouble"`
+} `json: "beneficiaryShareValues"`
+} `json: "beneficiaryOtherList"`
+} `json:"beneficiaryShares"`
+Subdivisions struct {
+CompanyList []struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+} `json: "companyList"`
+LegalEntityList []struct {
+Name    string `json: "name"`
+Country struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json:"country"`
+Address            string `json: "address"`
+PhoneNumber        string `json: "phoneNumber"`
+FaxNumber          string `json: "faxNumber"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+StatisticalNumber  string `json: "statisticalNumber"`
+} `json: "legalEntityList"`
+AdditionalInfo []struct {
+Name string `json: "name"`
+Code int    `json: "code"`
+} `json:"additionalInfo"`
+} `json: "subdivisions"`
+Capitalization struct {
+SecuritiesIssueInfoDate time.Time `json: "securitiesIssueInfoDate"`
+TradeDate               time.Time `json: "tradeDate"`
+SecuritiesIssueInfoList []struct {
+CapitalizationType string    `json: "capitalizationType"`
+Isin               string    `json: "isin"`
+RegistrationNumber string    `json: "registrationNumber"`
+RegistrationDate   time.Time `json: "registrationDate"`
+NominalValue       int       `json: "nominalValue"`
+PapersCount        int       `json: "papersCount"`
+Currency           string    `json: "currency"`
+} `json: "securitiesIssueInfoList"`
+CapitalizationTradeList []struct {
+CapitalizationType string `json: "capitalizationType"`
+SecurityCode       string `json: "securityCode"`
+ClosingPrice       int    `json: "closingPrice"`
+ClosingPriceOld    int    `json: "closingPriceOld"`
+Percentage         int    `json: "percentage"`
+Capitalization     int    `json: "capitalization"`
+Isin               string `json: "isin"`
+Currency           string `json: "currency"`
+} `json: "capitalizationTradeList"`
+} `json: "capitalization"`
+CapitalHistory struct {
+HistoryShareCapitalList []struct {
+Date       time.Time `json: "date"`
+Value      int       `json: "value"`
+SourceName string    `json: "sourceName"`
+Currency   struct {
+Name         string `json: "name"`
+Code         int    `json: "code"`
+CurrencyCode string `json: "currencyCode"`
+ShortName    string `json: "shortName"`
+} `json: "currency"`
+} `json: "historyShareCapitalList"`
+} `json:"capitalHistory"`
+Certificates struct {
+CertificateList []struct {
+Number               string `json: "number"`
+Status               string `json: "status"`
+StatusKey            string `json: "statusKey"`
+NameOfProduct        string `json: "nameOfProduct"`
+InfoAboutProduct     string `json: "infoAboutProduct"`
+TechnicalRegulations string `json: "technicalRegulations"`
+Applicant            struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json:"captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json:"country"`
+Status struct {
+IsActive bool `json:"isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json:"branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json:"primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+NameFromSource            string `json: "nameFromSource"`
+AddressFromSource         string `json:"addressFromSource"`
+} `json: "applicant"`
+ApplicantLegalEntity struct {
+Name    string `json: "name"`
+Country struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json: "country"`
+Address            string `json: "address"`
+PhoneNumber        string `json: "phoneNumber"`
+FaxNumber          string `json:"faxNumber"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+StatisticalNumber  string `json: "statisticalNumber"`
+} `json: "applicantLegalEntity"`
+Manufacturer struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+NameFromSource            string `json: "nameFromSource"`
+AddressFromSource         string `json:"addressFromSource"`
+} `json: "manufacturer"`
+ManufacturerLegalEntity struct {
+Name    string `json: "name"`
+Country struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json: "country"`
+Address            string `json: "address"`
+PhoneNumber        string `json: "phoneNumber"`
+FaxNumber          string `json:"faxNumber"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+StatisticalNumber  string `json: "statisticalNumber"`
+} `json: "manufacturerLegalEntity"`
+ManufacturerList []struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+NameFromSource            string `json: "nameFromSource"`
+AddressFromSource         string `json:"addressFromSource"`
+} `json: "manufacturerList"`
+ManufacturerLegalEntityList []struct {
+Name    string `json: "name"`
+Country struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json:"country"`
+Address            string `json: "address"`
+PhoneNumber        string `json: "phoneNumber"`
+FaxNumber          string `json: "faxNumber"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+StatisticalNumber  string `json: "statisticalNumber"`
+} `json: "manufacturerLegalEntityList"`
+BeginDate       time.Time `json: "beginDate"`
+EndDate         time.Time `json: "endDate"`
+Location        string    `json: "location"`
+HsCode          string    `json: "hsCode"`
+Standards       string    `json: "standards"`
+NoExpiration    bool      `json:"noExpiration"`
+SuspensionDate  time.Time `json: "suspensionDate"`
+SuspensionInfo  string    `json: "suspensionInfo"`
+RenewalDate     time.Time `json: "renewalDate"`
+RenewalInfo     string    `json: "renewalInfo"`
+TerminationDate time.Time `json: "terminationDate"`
+TerminationInfo string    `json: "terminationInfo"`
+ExtensionDate   time.Time `json: "extensionDate"`
+ExtensionInfo   string    `json: "extensionInfo"`
+TermExtension   string    `json: "termExtension"`
+} `json: "certificateList"`
+TotalCount int `json: "totalCount"`
+} `json: "certificates"`
+Contacts struct {
+ContactWebList []struct {
+ContactType struct {
+Name      string `json:"name"`
+Code      int    `json: "code"`
+ShortName string `json: "shortName"`
+} `json:"contactType"`
+Value        string `json: "value"`
+RecordStatus string `json: "recordStatus"`
+} `json:"contactWebList"`
+ContactPhoneList []struct {
+ContactType struct {
+Name      string `json:"name"`
+Code      int    `json: "code"`
+ShortName string `json: "shortName"`
+} `json:"contactType"`
+Value            string `json: "value"`
+RecordStatus     string `json: "recordStatus"`
+CountryPhoneCode string `json: "countryPhoneCode"`
+CityPhoneCode    string `json: "cityPhoneCode"`
+Extension        int    `json: "extension"`
+} `json: "contactPhoneList"`
+ContactEmailList []struct {
+ContactType struct {
+Name      string `json:"name"`
+Code      int    `json: "code"`
+ShortName string `json: "shortName"`
+} `json:"contactType"`
+Value        string `json: "value"`
+RecordStatus string `json: "recordStatus"`
+} `json:"contactEmailList"`
+} `json: "contacts"`
+StateContracts struct {
+ContractList []struct {
+RegistrationNumber string    `json: "registrationNumber"`
+SignDate           time.Time `json: "signDate"`
+Status             string    `json: "status"`
+Price              int       `json: "price"`
+Currency           struct {
+Name         string `json: "name"`
+Code         int    `json: "code"`
+CurrencyCode string `json: "currencyCode"`
+ShortName    string `json: "shortName"`
+} `json: "currency"`
+ExecutionMonth int `json: "executionMonth"`
+ExecutionYear  int `json: "executionYear"`
+SupplierList   []struct {
+CompanyID                  string `json: "companyId"`
+Name                       string `json: "name"`
+TaxNumber                  string `json: "taxNumber"`
+RegistrationNumber         string `json: "registrationNumber"`
+ContractRegistrationNumber string `json: "contractRegistrationNumber"`
+Region                     struct {
+Name                string `json: "name"`
+Code                string `json: "code"`
+FederalDistrictCode struct {
+Country string `json: "country"`
+} `json: "federalDistrictCode"`
+} `json: "region"`
+} `json:"supplierList"`
+OrderNumber string `json: "orderNumber"`
+Customer    struct {
+CompanyID                  string `json: "companyId"`
+Name                       string `json: "name"`
+TaxNumber                  string `json: "taxNumber"`
+RegistrationNumber         string `json: "registrationNumber"`
+ContractRegistrationNumber string `json: "contractRegistrationNumber"`
+Region                     struct {
+Code                string `json: "code"`
+FederalDistrictCode struct {
+Country string `json: "country"`
+} `json: "federalDistrictCode"`
+} `json: "region"`
+} `json: "customer"`
+ProductList []struct {
+RegistrationNumber string `json: "registrationNumber"`
+Name               string `json: "name"`
+NameOKDP           string `json: "nameOKDP"`
+CodeOKDP           string `json: "codeOKDP"`
+NameOKEI           string `json: "nameOKEI"`
+Price              int    `json: "price"`
+Quantity           int    `json: "quantity"`
+TotalPrice         int    `json: "totalPrice"`
+} `json: "productList"`
+ExecutionList []struct {
+RegistrationNumber string    `json: "registrationNumber"`
+Date               time.Time `json: "date"`
+DocumentName       string    `json: "documentName"`
+DocumentNumber     string    `json: "documentNumber"`
+DocumentDate       time.Time `json: "documentDate"`
+ActuallyPaid       int       `json: "actuallyPaid"`
+Product            string    `json: "product"`
+} `json: "executionList"`
+TerminationList []struct {
+RegistrationNumber string    `json: "registrationNumber"`
+Date               time.Time `json: "date"`
+Reason             string    `json: "reason"`
+} `json: "terminationList"`
+PlacingID int `json: "placingId"`
+} `json:"contractList"`
+} `json: "stateContracts"`
+StateContractStatistic struct {
+CustomerStatistics []struct {
+Year       int `json: "year"`
+Count      int `json: "count"`
+AmountList []struct {
+Currency string `json: "currency"`
+Amount   int    `json: "amount"`
+} `json:"amountList"`
+} `json: "customerStatistics"`
+SupplierStatistics []struct {
+Year       int `json: "year"`
+Count      int `json: "count"`
+AmountList []struct {
+Currency string `json: "currency"`
+Amount   int    `json: "amount"`
+} `json:"amountList"`
+} `json: "supplierStatistics"`
+} `json: "stateContractStatistic"`
+ContractStatistics struct {
+ContractStatisticsRowList []struct {
+PartyType       string `json: "partyType"`
+PartyTypeKey    string `json: "partyTypeKey"`
+Year            int    `json: "year"`
+ContractType    string `json: "contractType"`
+ContractTypeKey string `json: "contractTypeKey"`
+Count           int    `json: "count"`
+AmountRub       int    `json: "amountRub"`
+} `json: "contractStatisticsRowList"`
+} `json: "contractStatistics"`
+TenderStatistics struct {
+TenderStatisticsRowList []struct {
+PartyType     string `json: "partyType"`
+PartyTypeKey  string `json: "partyTypeKey"`
+Year          int    `json: "year"`
+TenderType    string `json: "tenderType"`
+TenderTypeKey string `json: "tenderTypeKey"`
+Result        string `json: "result"`
+ResultKey     string `json: "resultKey"`
+Count         int    `json: "count"`
+AmountRub     int    `json: "amountRub"`
+} `json: "tenderStatisticsRowList"`
+} `json: "tenderStatistics"`
+Declarations struct {
+DeclarationList []struct {
+Number               string `json: "number"`
+Status               string `json: "status"`
+StatusKey            string `json: "statusKey"`
+NameOfProduct        string `json: "nameOfProduct"`
+InfoAboutProduct     string `json: "infoAboutProduct"`
+TechnicalRegulations string `json: "technicalRegulations"`
+Applicant            struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json:"captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json:"country"`
+Status struct {
+IsActive bool `json:"isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json:"branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json:"primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+NameFromSource            string `json: "nameFromSource"`
+AddressFromSource         string `json:"addressFromSource"`
+} `json: "applicant"`
+ApplicantLegalEntity struct {
+Name    string `json: "name"`
+Country struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json: "country"`
+Address            string `json: "address"`
+PhoneNumber        string `json: "phoneNumber"`
+FaxNumber          string `json:"faxNumber"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+StatisticalNumber  string `json: "statisticalNumber"`
+} `json: "applicantLegalEntity"`
+Manufacturer struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+NameFromSource            string `json: "nameFromSource"`
+AddressFromSource         string `json:"addressFromSource"`
+} `json: "manufacturer"`
+ManufacturerLegalEntity struct {
+Name    string `json: "name"`
+Country struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json: "country"`
+Address            string `json: "address"`
+PhoneNumber        string `json: "phoneNumber"`
+FaxNumber          string `json:"faxNumber"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+StatisticalNumber  string `json: "statisticalNumber"`
+} `json: "manufacturerLegalEntity"`
+ManufacturerList []struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+NameFromSource            string `json: "nameFromSource"`
+AddressFromSource         string `json:"addressFromSource"`
+} `json: "manufacturerList"`
+ManufacturerLegalEntityList []struct {
+Name    string `json: "name"`
+Country struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json:"country"`
+Address            string `json: "address"`
+PhoneNumber        string `json: "phoneNumber"`
+FaxNumber          string `json: "faxNumber"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+StatisticalNumber  string `json: "statisticalNumber"`
+} `json: "manufacturerLegalEntityList"`
+BeginDate             time.Time `json: "beginDate"`
+EndDate               time.Time `json: "endDate"`
+Location              string    `json: "location"`
+HsCode                string    `json: "hsCode"`
+AdditionalInformation string    `json: "additionalInformation"`
+} `json: "declarationList"`
+TotalCount int `json: "totalCount"`
+} `json: "declarations"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json:"date"`
+} `json: "statusDateFloat"`
+EmployeesNumbers struct {
+EmployeesNumberList []struct {
+DataDate       time.Time `json: "dataDate"`
+Number         int       `json: "number"`
+NumberMinValue int       `json: "numberMinValue"`
+NumberMaxValue int       `json: "numberMaxValue"`
+Description    string    `json: "description"`
+Source         string    `json: "source"`
+} `json: "employeesNumberList"`
+} `json: "employeesNumbers"`
+EnforcementProceedings struct {
+EnforcementProceedingList []struct {
+Number                                string    `json: "number"`
+CreateDate                            time.Time `json: "createDate"`
+WritOfExecutionTypeRu                 string    `json: "writOfExecutionTypeRu"`
+WritOfExecutionNumber                 string    `json: "writOfExecutionNumber"`
+WritOfExecutionDate                   time.Time `json: "writOfExecutionDate"`
+ObjectOfExecutiveDocument             string    `json: "objectOfExecutiveDocument"`
+SubjectOfEnforcement                  string    `json: "subjectOfEnforcement"`
+AmountOfDebt                          int       `json: "amountOfDebt"`
+AmountOfOutstandingDebt               int       `json: "amountOfOutstandingDebt"`
+Status                                string    `json:"status"`
+BaliffDepartmentName                  string    `json: "baliffDepartmentName"`
+BaliffDepartmentAddress               string    `json: "baliffDepartmentAddress"`
+ConsololidatedEnforcementNoticeNumber string    `json: "consololidatedEnforcementNoticeNumber"`
+DebtorNameFromSource                  string    `json: "debtorNameFromSource"`
+DebtorTaxNumberFromSource             string    `json: "debtorTaxNumberFromSource"`
+DebtorAddressFromSource               string    `json: "debtorAddressFromSource"`
+DebtorCompanyID                       string    `json: "debtorCompanyId"`
+ClaimantTaxNumberFromSource           string    `json: "claimantTaxNumberFromSource"`
+ClaimantCompanyID                     string    `json: "claimantCompanyId"`
+IsSimilarDebtor                       bool      `json:"isSimilarDebtor"`
+Result                                string    `json: "result"`
+ResultKey                             string    `json: "resultKey"`
+SubjectOfEnforcementGroup             string    `json: "subjectOfEnforcementGroup"`
+SubjectOfEnforcementGroupKey          string    `json: "subjectOfEnforcementGroupKey"`
+} `json: "enforcementProceedingList"`
+TotalCount int `json: "totalCount"`
+} `json: "enforcementProceedings"`
+Events struct {
+EventList []struct {
+Date               time.Time `json: "date"`
+Number             string    `json: "number"`
+Ogrn               string    `json: "ogrn"`
+RegistrationMethod string    `json: "registrationMethod"`
+RegistrationAgency string    `json: "registrationAgency"`
+DocumentList       []struct {
+DocumentNumber string    `json: "documentNumber"`
+DocumentName   string    `json: "documentName"`
+DocumentDate   time.Time `json: "documentDate"`
+} `json: "documentList"`
+} `json: "eventList"`
+} `json: "events"`
+EventsHistory struct {
+EventHistoryList []struct {
+Number                  string `json: "number"`
+EventHistoryCompanyList []struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+TypeOfReorganization      string `json: "typeOfReorganization"`
+} `json: "eventHistoryCompanyList"`
+} `json: "eventHistoryList"`
+} `json: "eventsHistory"`
+FinancialIndicators struct {
+FinancialIndicatorValueList []struct {
+FinancialIndicatorKey             string `json: "financialIndicatorKey"`
+FinancialIndicatorDescription     string `json: "financialIndicatorDescription"`
+FinancialIndicatorValueByTypeList []struct {
+Date     time.Time `json: "date"`
+Value    int       `json: "value"`
+Currency struct {
+Name         string `json: "name"`
+Code         int    `json: "code"`
+CurrencyCode string `json: "currencyCode"`
+ShortName    string `json: "shortName"`
+} `json: "currency"`
+} `json: "financialIndicatorValueByTypeList"`
+} `json: "financialIndicatorValueList"`
+} `json: "financialIndicators"`
+ForeignEconomicActivity struct {
+Import struct {
+Exists      bool `json: "exists"`
+CountryList []struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json:"countryList"`
+} `json: "import"`
+Export struct {
+Exists      bool `json: "exists"`
+CountryList []struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json:"countryList"`
+} `json: "export"`
+} `json: "foreignEconomicActivity"`
+Founders struct {
+ShareholderUnifiedStateRegisterList []struct {
+DateChange             time.Time `json: "dateChange"`
+FoundersInRegisterList []struct {
+NameRu         string    `json: "nameRu"`
+NameEn         string    `json: "nameEn"`
+TaxNumber      string    `json: "taxNumber"`
+Share          int       `json: "share"`
+SharePercent   int       `json: "sharePercent"`
+BeginDate      time.Time `json: "beginDate"`
+EndDate        time.Time `json: "endDate"`
+IsAccessDenied bool      `json: "isAccessDenied"`
+} `json: "foundersInRegisterList"`
+} `json: "shareholderUnifiedStateRegisterList"`
+ShareholderStatisticsService []struct {
+NameRu    string `json: "nameRu"`
+NameEn    string `json: "nameEn"`
+TaxNumber string `json: "taxNumber"`
+Year      int    `json: "year"`
+Country   struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json: "country"`
+Type              string    `json: "type"`
+Share             int       `json: "share"`
+ShareRUB          int       `json: "shareRUB"`
+StatisticalNumber string    `json: "statisticalNumber"`
+BeginDate         time.Time `json: "beginDate"`
+EndDate           time.Time `json: "endDate"`
+} `json: "shareholderStatisticsService"`
+ShareholderLegalEntityList []struct {
+Name    string `json: "name"`
+Country struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json:"country"`
+Address              string    `json: "address"`
+PhoneNumber          string    `json: "phoneNumber"`
+FaxNumber            string    `json: "faxNumber"`
+TaxNumber            string    `json: "taxNumber"`
+RegistrationNumber   string    `json: "registrationNumber"`
+StatisticalNumber    string    `json: "statisticalNumber"`
+Share                int       `json: "share"`
+SharePercentDateFrom time.Time `json: "sharePercentDateFrom"`
+SharePercentDateAsOf time.Time `json: "sharePercentDateAsOf"`
+} `json: "shareholderLegalEntityList"`
+ShareholderCompanyList []struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string    `json: "taxRegistrationReasonCode"`
+Share                     int       `json: "share"`
+SharePercentDateFrom      time.Time `json:"sharePercentDateFrom"`
+SharePercentDateAsOf      time.Time `json: "sharePercentDateAsOf"`
+FalseShareholderData      string    `json: "falseShareholderData"`
+FalseShareholderGRN       string    `json: "falseShareholderGRN"`
+FalseShareholderDate      time.Time `json: "falseShareholderDate"`
+} `json: "shareholderCompanyList"`
+ShareholderNaturalPersonList []struct {
+PhysicalID           string    `json: "physicalId"`
+TaxNumber            string    `json: "taxNumber"`
+FirstNameRu          string    `json: "firstNameRu"`
+FirstNameEn          string    `json: "firstNameEn"`
+PatronymicRu         string    `json: "patronymicRu"`
+PatronymicEn         string    `json: "patronymicEn"`
+LastNameRu           string    `json: "lastNameRu"`
+LastNameEn           string    `json: "lastNameEn"`
+Nationality          string    `json: "nationality"`
+DateOfBirth          time.Time `json:"dateOfBirth"`
+Share                int       `json: "share"`
+SharePercentDateFrom time.Time `json: "sharePercentDateFrom"`
+SharePercentDateAsOf time.Time `json: "sharePercentDateAsOf"`
+MassShareholder      struct {
+CountCompany int       `json: "countCompany"`
+InfoDate     time.Time `json: "infoDate"`
+ArchiveDate  time.Time `json: "archiveDate"`
+} `json: "massShareholder"`
+MassManager struct {
+CountCompany int       `json: "countCompany"`
+InfoDate     time.Time `json: "infoDate"`
+ArchiveDate  time.Time `json: "archiveDate"`
+} `json: "massManager"`
+FalseShareholderData string    `json: "falseShareholderData"`
+FalseShareholderGRN  string    `json: "falseShareholderGRN"`
+FalseShareholderDate time.Time `json: "falseShareholderDate"`
+TrusteeInfo          struct {
+BeginDate          time.Time `json: "beginDate"`
+TrusteeNameRu      string    `json: "trusteeNameRu"`
+TrusteeNameEn      string    `json: "trusteeNameEn"`
+TrusteeDescription string    `json: "trusteeDescription"`
+} `json: "trusteeInfo"`
+ArbitrationManagerReport struct {
+ManagerText            string    `json: "managerText"`
+ArbitrationManagerDate time.Time `json: "arbitrationManagerDate"`
+} `json: "arbitrationManagerReport"`
+BankruptcyInformation                string `json: "bankruptcyInformation"`
+RegistrationOfInformationMayBeDenied string `json: "registrationOfInformationMayBeDenied"`
+} `json: "shareholderNaturalPersonList"`
+ShareholderOtherList []struct {
+Share                int       `json: "share"`
+SharePercentDateFrom time.Time `json: "sharePercentDateFrom"`
+SharePercentDateAsOf time.Time `json: "sharePercentDateAsOf"`
+Description          string    `json: "description"`
+Count                int       `json: "count"`
+IsAccessDenied       bool      `json: "isAccessDenied"`
+} `json: "shareholderOtherList"`
+ShareholdersUnifiedStateRegisterHistoryList []struct {
+DateChange             time.Time `json: "dateChange"`
+FoundersInRegisterList []struct {
+NameRu         string    `json: "nameRu"`
+NameEn         string    `json: "nameEn"`
+TaxNumber      string    `json: "taxNumber"`
+Share          int       `json: "share"`
+SharePercent   int       `json: "sharePercent"`
+BeginDate      time.Time `json: "beginDate"`
+EndDate        time.Time `json: "endDate"`
+IsAccessDenied bool      `json: "isAccessDenied"`
+} `json: "foundersInRegisterList"`
+} `json: "shareholdersUnifiedStateRegisterHistoryList"`
+} `json: "founders"`
+Indexes struct {
+SolvencyIndex struct {
+Value                   int    `json: "value"`
+Description             string `json: "description"`
+IndexNegativeReasonList []struct {
+Reason      string `json: "reason"`
+ReasonValue string `json: "reasonValue"`
+Section     string `json: "section"`
+} `json: "indexNegativeReasonList"`
+} `json: "solvencyIndex"`
+ReliabilityIndex struct {
+Value                   int    `json: "value"`
+Description             string `json:"description"`
+IndexNegativeReasonList []struct {
+Reason      string `json: "reason"`
+ReasonValue string `json: "reasonValue"`
+Section     string `json: "section"`
+} `json: "indexNegativeReasonList"`
+} `json: "reliabilityIndex"`
+ScoringIndex struct {
+Value                   int    `json: "value"`
+Description             string `json:"description"`
+IndexNegativeReasonList []struct {
+Reason      string `json: "reason"`
+ReasonValue string `json: "reasonValue"`
+Section     string `json: "section"`
+} `json: "indexNegativeReasonList"`
+} `json: "scoringIndex"`
+BankruptcyPrognosisIndex struct {
+Value                   int    `json: "value"`
+Description             string `json:"description"`
+IndexNegativeReasonList []struct {
+Reason      string `json: "reason"`
+ReasonValue string `json: "reasonValue"`
+Section     string `json: "section"`
+} `json: "indexNegativeReasonList"`
+} `json: "bankruptcyPrognosisIndex"`
+IndexPrognosis            string `json:"indexPrognosis"`
+CreditRisk                string `json: "creditRisk"`
+ShortTermCredit           int    `json: "shortTermCredit"`
+LongTermCredit            int    `json: "longTermCredit"`
+CreditCurrency            string `json: "creditCurrency"`
+SolvencyIndexNoteInfo     string `json: "solvencyIndexNoteInfo"`
+SolvencyIndexNoteNegative string `json: "solvencyIndexNoteNegative"`
+ReliabilityIndexNote      string `json: "reliabilityIndexNote"`
+BankruptcyIndexNote       string `json: "bankruptcyIndexNote"`
+BankruptcyIndexShort      string `json: "bankruptcyIndexShort"`
+BankruptcyPredictions     struct {
+CellOfTableList []struct {
+Bankruptcy struct {
+Name          string `json:"name"`
+StandardValue int    `json: "standardValue"`
+ShortName     string `json: "shortName"`
+} `json:"bankruptcy"`
+Year  string `json: "year"`
+Value int    `json: "value"`
+} `json:"cellOfTableList"`
+Conclusion struct {
+FullText  string `json:"fullText"`
+ShortText string `json: "shortText"`
+} `json: "conclusion"`
+} `json: "bankruptcyPredictions"`
+} `json: "indexes"`
+Licenses struct {
+LicenseList []struct {
+Number          string    `json: "number"`
+NumberERUL      string    `json: "numberERUL"`
+NumberDop       string    `json: "numberDop"`
+BeginDate       time.Time `json: "beginDate"`
+EndDate         time.Time `json: "endDate"`
+Status          string    `json: "status"`
+StatusKey       string    `json: "statusKey"`
+LicenseIndustry struct {
+Name    string `json: "name"`
+Code    int    `json: "code"`
+Country string `json: "country"`
+} `json: "licenseIndustry"`
+IssuingAuthority string `json: "issuingAuthority"`
+LicenseAreaList  []struct {
+LicenseAreaData string `json: "licenseAreaData"`
+LicenseAreaWork string `json: "licenseAreaWork"`
+} `json:"licenseAreaList"`
+} `json: "licenseList"`
+TotalCount int `json: "totalCount"`
+} `json: "licenses"`
+BeginningOfActivity struct {
+NotificationOfBeginningOfActivityList []struct {
+Number                  string    `json: "number"`
+NotificationDate        time.Time `json: "notificationDate"`
+Source                  string    `json: "source"`
+NotificationAddressList []struct {
+AddressList                  []string `json: "addressList"`
+NotificationActivityTypeList []struct {
+DictionaryType string `json: "dictionaryType"`
+Description    string `json: "description"`
+} `json:"notificationActivityTypeList"`
+} `json: "notificationAddressList"`
+} `json: "notificationOfBeginningOfActivityList"`
+} `json: "beginningOfActivity"`
+Management struct {
+ManagementUnifiedStateRegisterList []struct {
+NameRu             string    `json: "nameRu"`
+NameEn             string    `json: "nameEn"`
+ManagementPosition string    `json: "managementPosition"`
+TaxNumber          string    `json: "taxNumber"`
+BeginDate          time.Time `json: "beginDate"`
+EndDate            time.Time `json: "endDate"`
+IsAccessDenied     bool      `json: "isAccessDenied"`
+} `json: "managementUnifiedStateRegisterList"`
+ManagementStatisticsServiceList []struct {
+NameRu             string    `json: "nameRu"`
+NameEn             string    `json: "nameEn"`
+ManagementPosition string    `json: "managementPosition"`
+Year               int       `json: "year"`
+BeginDate          time.Time `json: "beginDate"`
+EndDate            time.Time `json: "endDate"`
+} `json: "managementStatisticsServiceList"`
+ManagingLegalEntityList []struct {
+Name    string `json: "name"`
+Country struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json:"country"`
+Address            string `json: "address"`
+PhoneNumber        string `json: "phoneNumber"`
+FaxNumber          string `json: "faxNumber"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+StatisticalNumber  string `json: "statisticalNumber"`
+Industry           struct {
+Name    string `json: "name"`
+Code    string `json: "code"`
+Group   string `json: "group"`
+Country string `json: "country"`
+} `json: "industry"`
+AppointmentDate    time.Time `json: "appointmentDate"`
+ManagementPosition struct {
+Name                    string `json: "name"`
+Code                    int    `json: "code"`
+ManagementPositionGroup struct {
+PositionLevel int `json: "positionLevel"`
+} `json: "managementPositionGroup"`
+} `json: "managementPosition"`
+IsMain bool `json: "isMain"`
+} `json: "managingLegalEntityList"`
+ManagingCompanyList []struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+ManagementPosition        struct {
+Name                    string `json: "name"`
+Code                    int    `json: "code"`
+ManagementPositionGroup struct {
+PositionLevel int `json: "positionLevel"`
+} `json: "managementPositionGroup"`
+} `json: "managementPosition"`
+AppointmentDate     time.Time `json: "appointmentDate"`
+IsMain              bool      `json: "isMain"`
+FalseManagementData string    `json: "falseManagementData"`
+FalseManagementGRN  string    `json: "falseManagementGRN"`
+FalseManagementDate time.Time `json:"falseManagementDate"`
+} `json: "managingCompanyList"`
+ManagingNaturalPersonList []struct {
+PhysicalID   string    `json: "physicalId"`
+TaxNumber    string    `json: "taxNumber"`
+FirstNameRu  string    `json: "firstNameRu"`
+FirstNameEn  string    `json: "firstNameEn"`
+PatronymicRu string    `json: "patronymicRu"`
+PatronymicEn string    `json: "patronymicEn"`
+LastNameRu   string    `json: "lastNameRu"`
+LastNameEn   string    `json: "lastNameEn"`
+Nationality  string    `json: "nationality"`
+DateOfBirth  time.Time `json:"dateOfBirth"`
+ContactList  []struct {
+Contact     string `json: "contact"`
+CodeCountry string `json: "codeCountry"`
+CodeCity    string `json: "codeCity"`
+Status      string `json: "status"`
+ContactType struct {
+Name      string `json: "name"`
+Code      int    `json: "code"`
+ShortName string `json: "shortName"`
+} `json: "contactType"`
+} `json: "contactList"`
+ManagementPosition struct {
+Name                    string `json: "name"`
+Code                    int    `json: "code"`
+ManagementPositionGroup struct {
+PositionLevel int `json: "positionLevel"`
+} `json: "managementPositionGroup"`
+} `json: "managementPosition"`
+AppointmentDate         time.Time `json:"appointmentDate"`
+ManagerDisqualification struct {
+BeginDate  time.Time `json:"beginDate"`
+EndDate    time.Time `json: "endDate"`
+IsCanceled bool      `json: "isCanceled"`
+} `json:"managerDisqualification"`
+MassManager struct {
+CountCompany int       `json:"countCompany"`
+InfoDate     time.Time `json: "infoDate"`
+ArchiveDate  time.Time `json: "archiveDate"`
+} `json:"massManager"`
+MassShareholder struct {
+CountCompany int       `json:"countCompany"`
+InfoDate     time.Time `json: "infoDate"`
+ArchiveDate  time.Time `json: "archiveDate"`
+} `json:"massShareholder"`
+FalseManagementData      string    `json: "falseManagementData"`
+FalseManagementGRN       string    `json: "falseManagementGRN"`
+FalseManagementDate      time.Time `json: "falseManagementDate"`
+ArbitrationManagerReport struct {
+ManagerText            string    `json: "managerText"`
+ArbitrationManagerDate time.Time `json: "arbitrationManagerDate"`
+} `json: "arbitrationManagerReport"`
+BankruptcyInformation                string `json: "bankruptcyInformation"`
+RegistrationOfInformationMayBeDenied string `json: "registrationOfInformationMayBeDenied"`
+IsMain                               bool   `json: "isMain"`
+} `json: "managingNaturalPersonList"`
+ManagingOtherList []struct {
+Description    string `json: "description"`
+Count          int    `json: "count"`
+IsAccessDenied bool   `json: "isAccessDenied"`
+} `json: "managingOtherList"`
+ManagementUnifiedStateRegisterHistoryList []struct {
+NameRu             string    `json: "nameRu"`
+NameEn             string    `json: "nameEn"`
+ManagementPosition string    `json: "managementPosition"`
+TaxNumber          string    `json: "taxNumber"`
+BeginDate          time.Time `json: "beginDate"`
+EndDate            time.Time `json: "endDate"`
+IsAccessDenied     bool      `json: "isAccessDenied"`
+} `json: "managementUnifiedStateRegisterHistoryList"`
+} `json: "management"`
+Names struct {
+NameHistoryEgrulList []struct {
+EgrulDate         time.Time `json: "egrulDate"`
+Grn               string    `json: "grn"`
+BeginDate         time.Time `json: "beginDate"`
+EndDate           time.Time `json: "endDate"`
+FullName          string    `json: "fullName"`
+ShortName         string    `json: "shortName"`
+InternationalName string    `json: "internationalName"`
+CompanyName       string    `json: "companyName"`
+} `json: "nameHistoryEgrulList"`
+NameHistoryRosstatList []struct {
+Year              int       `json: "year"`
+BeginDate         time.Time `json: "beginDate"`
+EndDate           time.Time `json: "endDate"`
+FullName          string    `json: "fullName"`
+ShortName         string    `json: "shortName"`
+InternationalName string    `json: "internationalName"`
+} `json: "nameHistoryRosstatList"`
+} `json: "names"`
+OpenDataFNS struct {
+EmployeesCountList []struct {
+DataDate time.Time `json: "dataDate"`
+Number   int       `json: "number"`
+} `json:"employeesCountList"`
+SpecialTaxRegimeList []struct {
+DataDate      time.Time `json: "dataDate"`
+TaxRegimeList []struct {
+Name string `json: "name"`
+Code int    `json: "code"`
+} `json:"taxRegimeList"`
+} `json: "specialTaxRegimeList"`
+ParticipationInOnsolidatedGroupList []struct {
+Name     string    `json: "name"`
+Code     int       `json: "code"`
+DataDate time.Time `json: "dataDate"`
+} `json: "participationInСonsolidatedGroupList"`
+TotalIncomeAndExpenditureList []struct {
+DataDate         time.Time `json: "dataDate"`
+TotalIncome      int       `json: "totalIncome"`
+TotalExpenditure int       `json: "totalExpenditure"`
+} `json: "totalIncomeAndExpenditureList"`
+TotalTaxesFeesAndInsurancePaymentsList []struct {
+DataDate       time.Time `json: "dataDate"`
+TotalValuesRow []struct {
+Name        string `json: "name"`
+Code        int    `json: "code"`
+PaidValue   int    `json: "paidValue"`
+ArrearValue struct {
+TaxValue     int `json: "taxValue"`
+LateFeeValue int `json: "lateFeeValue"`
+PenaltyValue int `json: "penaltyValue"`
+TotalValue   int `json: "totalValue"`
+} `json: "arrearValue"`
+} `json: "totalValuesRow"`
+} `json:"totalTaxesFeesAndInsurancePaymentsList"`
+TaxEvasionList []struct {
+DataYear int `json: "dataYear"`
+Value    int `json: "value"`
+} `json:"taxEvasionList"`
+} `json: "openDataFNS"`
+PlansOfInspections struct {
+PlannedInspectionList []struct {
+StartInspectionDate time.Time `json: "startInspectionDate"`
+InspectionForm      string    `json: "inspectionForm"`
+InspectionFormKey   string    `json: "inspectionFormKey"`
+StateControlName    string    `json: "stateControlName"`
+Purpose             string    `json: "purpose"`
+Result              string    `json: "result"`
+ResultKey           string    `json: "resultKey"`
+Type                string    `json: "type"`
+Status              string    `json: "status"`
+Kind                string    `json:"kind"`
+Form                string    `json: "form"`
+} `json: "plannedInspectionList"`
+} `json: "plansOfInspections"`
+EstatePledges struct {
+TotalCount         int `json: "totalCount"`
+PropertyPledgeList []struct {
+RegistrationNumber string    `json: "registrationNumber"`
+ReferenceNumber    string    `json: "referenceNumber"`
+RegistratonDate    time.Time `json: "registratonDate"`
+IsRepaid           bool      `json: "isRepaid"`
+Status             string    `json: "status"`
+StatusKey          string    `json: "statusKey"`
+MovablesList       []struct {
+Type          string    `json: "type"`
+EstateTypeKey string    `json: "estateTypeKey"`
+Identifier    string    `json: "identifier"`
+Description   string    `json: "description"`
+Date          time.Time `json: "date"`
+} `json: "movablesList"`
+Pledgers struct {
+PledgerCompanyList []struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+} `json: "pledgerCompanyList"`
+PledgerNaturalPersonList []struct {
+PhysicalID                 string    `json: "physicalId"`
+TaxNumber                  string    `json: "taxNumber"`
+FirstNameRu                string    `json: "firstNameRu"`
+FirstNameEn                string    `json: "firstNameEn"`
+PatronymicRu               string    `json: "patronymicRu"`
+PatronymicEn               string    `json: "patronymicEn"`
+LastNameRu                 string    `json: "lastNameRu"`
+LastNameEn                 string    `json: "lastNameEn"`
+Nationality                string    `json: "nationality"`
+DateOfBirth                time.Time `json:"dateOfBirth"`
+PersonDocumentName         string    `json: "personDocumentName"`
+PersonDocumentSeriesNumber string    `json: "personDocumentSeriesNumber"`
+AddressRegion              string    `json: "addressRegion"`
+} `json: "pledgerNaturalPersonList"`
+PledgerLegalEntityList []struct {
+Name    string `json: "name"`
+Country struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json:"country"`
+Address            string `json: "address"`
+PhoneNumber        string `json: "phoneNumber"`
+FaxNumber          string `json: "faxNumber"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+StatisticalNumber  string `json: "statisticalNumber"`
+} `json: "pledgerLegalEntityList"`
+} `json: "pledgers"`
+Pledgees struct {
+PledgeeNaturalPersonList []struct {
+PhysicalID                 string    `json: "physicalId"`
+TaxNumber                  string    `json: "taxNumber"`
+FirstNameRu                string    `json: "firstNameRu"`
+FirstNameEn                string    `json: "firstNameEn"`
+PatronymicRu               string    `json: "patronymicRu"`
+PatronymicEn               string    `json: "patronymicEn"`
+LastNameRu                 string    `json: "lastNameRu"`
+LastNameEn                 string    `json: "lastNameEn"`
+Nationality                string    `json: "nationality"`
+DateOfBirth                time.Time `json:"dateOfBirth"`
+PersonDocumentName         string    `json: "personDocumentName"`
+PersonDocumentSeriesNumber string    `json: "personDocumentSeriesNumber"`
+AddressRegion              string    `json: "addressRegion"`
+} `json: "pledgeeNaturalPersonList"`
+PledgeeLegalEntityList []struct {
+Name    string `json: "name"`
+Country struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json:"country"`
+Address            string `json: "address"`
+PhoneNumber        string `json: "phoneNumber"`
+FaxNumber          string `json: "faxNumber"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+StatisticalNumber  string `json: "statisticalNumber"`
+} `json: "pledgeeLegalEntityList"`
+PledgeeCompanyList []struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+} `json: "pledgeeCompanyList"`
+} `json: "pledgees"`
+ContractDataList []struct {
+Name      string    `json: "name"`
+Code      int       `json: "code"`
+Number    string    `json: "number"`
+BeginDate time.Time `json: "beginDate"`
+EndDate   time.Time `json: "endDate"`
+} `json: "contractDataList"`
+BondResolutionDataList []struct {
+Name string `json: "name"`
+Code int    `json: "code"`
+Base string `json: "base"`
+} `json: "bondResolutionDataList"`
+} `json: "propertyPledgeList"`
+} `json: "estatePledges"`
+FoundersPledgers struct {
+LegalEntityList []struct {
+Name    string `json: "name"`
+Country struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json:"country"`
+Address            string `json: "address"`
+PhoneNumber        string `json: "phoneNumber"`
+FaxNumber          string `json: "faxNumber"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+StatisticalNumber  string `json: "statisticalNumber"`
+Share              int    `json: "share"`
+Pledges            struct {
+SharePledgesInCompanyList []struct {
+PledgeID     int       `json: "pledgeID"`
+Grn          string    `json: "grn"`
+GrnDate      time.Time `json: "grnDate"`
+PledgeType   string    `json: "pledgeType"`
+PledgePeriod string    `json: "pledgePeriod"`
+Notary       struct {
+PhysicalID   string    `json: "physicalId"`
+TaxNumber    string    `json: "taxNumber"`
+FirstNameRu  string    `json: "firstNameRu"`
+FirstNameEn  string    `json: "firstNameEn"`
+PatronymicRu string    `json: "patronymicRu"`
+PatronymicEn string    `json:"patronymicEn"`
+LastNameRu   string    `json: "lastNameRu"`
+LastNameEn   string    `json: "lastNameEn"`
+Nationality  string    `json: "nationality"`
+DateOfBirth  time.Time `json: "dateOfBirth"`
+} `json: "notary"`
+NotaryAssuredDate   time.Time `json: "notaryAssuredDate"`
+NotaryAssuredNumber string    `json: "notaryAssuredNumber"`
+Pledgees            struct {
+LegalEntityList []struct {
+Name    string `json: "name"`
+Country struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json:"country"`
+Address            string `json: "address"`
+PhoneNumber        string `json: "phoneNumber"`
+FaxNumber          string `json: "faxNumber"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+StatisticalNumber  string `json: "statisticalNumber"`
+} `json: "legalEntityList"`
+CompanyList []struct {
+CaptionName       string `json: "captionName"`
+ShortName         string `json: "shortName"`
+InternationalName string `json: "internationalName"`
+Country           struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json:"statisticalNumber"`
+LegalForm         struct {
+ShortName string `json:"shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json:"companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+} `json: "companyList"`
+NaturalPersonList []struct {
+PhysicalID   string    `json: "physicalId"`
+TaxNumber    string    `json: "taxNumber"`
+FirstNameRu  string    `json: "firstNameRu"`
+FirstNameEn  string    `json: "firstNameEn"`
+PatronymicRu string    `json: "patronymicRu"`
+PatronymicEn string    `json: "patronymicEn"`
+LastNameRu   string    `json: "lastNameRu"`
+LastNameEn   string    `json: "lastNameEn"`
+Nationality  string    `json: "nationality"`
+DateOfBirth  time.Time `json:"dateOfBirth"`
+} `json: "naturalPersonList"`
+} `json: "pledgees"`
+} `json: "sharePledgesInCompanyList"`
+} `json: "pledges"`
+} `json:"legalEntityList"`
+CompanyList []struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+Share                     int    `json: "share"`
+Pledges                   struct {
+SharePledgesInCompanyList []struct {
+PledgeID     int       `json: "pledgeID"`
+Grn          string    `json: "grn"`
+GrnDate      time.Time `json: "grnDate"`
+PledgeType   string    `json: "pledgeType"`
+PledgePeriod string    `json: "pledgePeriod"`
+Notary       struct {
+PhysicalID   string    `json: "physicalId"`
+TaxNumber    string    `json: "taxNumber"`
+FirstNameRu  string    `json: "firstNameRu"`
+FirstNameEn  string    `json: "firstNameEn"`
+PatronymicRu string    `json: "patronymicRu"`
+PatronymicEn string    `json:"patronymicEn"`
+LastNameRu   string    `json: "lastNameRu"`
+LastNameEn   string    `json: "lastNameEn"`
+Nationality  string    `json: "nationality"`
+DateOfBirth  time.Time `json: "dateOfBirth"`
+} `json: "notary"`
+NotaryAssuredDate   time.Time `json: "notaryAssuredDate"`
+NotaryAssuredNumber string    `json: "notaryAssuredNumber"`
+Pledgees            struct {
+LegalEntityList []struct {
+} `json: "legalEntityList"`
+CompanyList []struct {
+} `json: "companyList"`
+NaturalPersonList []struct {
+} `json: "naturalPersonList"`
+} `json: "pledgees"`
+} `json: "sharePledgesInCompanyList"`
+} `json: "pledges"`
+} `json:"companyList"`
+NaturalPersonList []struct {
+PhysicalID   string    `json: "physicalId"`
+TaxNumber    string    `json: "taxNumber"`
+FirstNameRu  string    `json: "firstNameRu"`
+FirstNameEn  string    `json: "firstNameEn"`
+PatronymicRu string    `json: "patronymicRu"`
+PatronymicEn string    `json: "patronymicEn"`
+LastNameRu   string    `json: "lastNameRu"`
+LastNameEn   string    `json: "lastNameEn"`
+Nationality  string    `json: "nationality"`
+DateOfBirth  time.Time `json:"dateOfBirth"`
+Share        int       `json: "share"`
+Pledges      struct {
+SharePledgesInCompanyList []struct {
+PledgeID     int       `json: "pledgeID"`
+Grn          string    `json: "grn"`
+GrnDate      time.Time `json: "grnDate"`
+PledgeType   string    `json: "pledgeType"`
+PledgePeriod string    `json: "pledgePeriod"`
+Notary       struct {
+PhysicalID   string    `json: "physicalId"`
+TaxNumber    string    `json: "taxNumber"`
+FirstNameRu  string    `json: "firstNameRu"`
+FirstNameEn  string    `json: "firstNameEn"`
+PatronymicRu string    `json: "patronymicRu"`
+PatronymicEn string    `json:"patronymicEn"`
+LastNameRu   string    `json: "lastNameRu"`
+LastNameEn   string    `json: "lastNameEn"`
+Nationality  string    `json: "nationality"`
+DateOfBirth  time.Time `json: "dateOfBirth"`
+} `json: "notary"`
+NotaryAssuredDate   time.Time `json: "notaryAssuredDate"`
+NotaryAssuredNumber string    `json: "notaryAssuredNumber"`
+Pledgees            struct {
+LegalEntityList []struct {
+} `json: "legalEntityList"`
+CompanyList []struct {
+} `json: "companyList"`
+NaturalPersonList []struct {
+} `json: "naturalPersonList"`
+} `json: "pledgees"`
+} `json: "sharePledgesInCompanyList"`
+} `json: "pledges"`
+} `json:"naturalPersonList"`
+} `json: "foundersPledgers"`
+Ratios struct {
+RatioFinList []struct {
+RatioType string `json: "ratioType"`
+RatioList []struct {
+AccountClosingDate time.Time `json: "accountClosingDate"`
+RatioValues        []struct {
+Description string `json: "description"`
+Value       int    `json: "value"`
+Currency    struct {
+Name         string `json: "name"`
+Code         int    `json: "code"`
+CurrencyCode string `json: "currencyCode"`
+ShortName    string `json: "shortName"`
+} `json: "currency"`
+} `json: "ratioValues"`
+Description string `json: "description"`
+} `json:"ratioList"`
+} `json: "ratioFinList"`
+} `json: "ratios"`
+RecommendedLists struct {
+ListOfRecommendedLists []struct {
+ListID                    int    `json: "listId"`
+TypeListName              string `json: "typeListName"`
+TypeListKey               string `json: "typeListKey"`
+ListName                  string `json: "listName"`
+ListDescription           string `json: "listDescription"`
+TotalCount                int    `json: "totalCount"`
+AddInfoDescriptionCaption string `json: "addInfoDescriptionCaption"`
+AddInfoDescription        string `json: "addInfoDescription"`
+} `json: "listOfRecommendedLists"`
+} `json: "recommendedLists"`
+SroInfo struct {
+SroHeadList []struct {
+Source                                 string    `json: "source"`
+NumberInStateRegister                  string    `json: "numberInStateRegister"`
+RegistrationInStateRegisterDate        time.Time `json: "registrationInStateRegisterDate"`
+NumberDecisionToIncludeInStateRegister string    `json: "numberDecisionToIncludeInStateRegister"`
+ExclusionDate                          time.Time `json: "exclusionDate"`
+ExclusionReason                        string    `json: "exclusionReason"`
+KindOfActivity                         string    `json: "kindOfActivity"`
+Status                                 string    `json: "status"`
+NumberActiveMembers                    int       `json: "numberActiveMembers"`
+NumberNotActiveMembers                 int       `json:"numberNotActiveMembers"`
+NumberAllMembers                       int       `json: "numberAllMembers"`
+} `json: "sroHeadList"`
+SroMemberList []struct {
+Source           string    `json: "source"`
+NumberInSRO      string    `json: "numberInSRO"`
+RegistrationDate time.Time `json: "registrationDate"`
+ExclusionDate    time.Time `json: "exclusionDate"`
+ExclusionReason  string    `json: "exclusionReason"`
+Status           string    `json: "status"`
+SroHeadInfo      struct {
+NumberInStateRegister string `json: "numberInStateRegister"`
+SroHeadCompany        struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json:"captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json:"country"`
+Status struct {
+IsActive bool `json:"isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json:"branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json:"primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+} `json: "sroHeadCompany"`
+SroHeadLegalEntity struct {
+Name    string `json: "name"`
+Country struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json: "country"`
+Address            string `json: "address"`
+PhoneNumber        string `json: "phoneNumber"`
+FaxNumber          string `json: "faxNumber"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json:"registrationNumber"`
+StatisticalNumber  string `json: "statisticalNumber"`
+} `json: "sroHeadLegalEntity"`
+} `json: "sroHeadInfo"`
+CertificateNumber          string    `json: "certificateNumber"`
+CertificateBeginDate       time.Time `json: "certificateBeginDate"`
+SroCompensationFundRowList []struct {
+ContributionType                 string `json: "contributionType"`
+ContributionValueInRub           int    `json: "contributionValueInRub"`
+LevelOfResponsibilityDescription string `json: "levelOfResponsibilityDescription"`
+} `json: "sroCompensationFundRowList"`
+SroInsuranceList []struct {
+NumberPP         int       `json: "numberPP"`
+Contract         string    `json: "contract"`
+ContractFromDate time.Time `json: "contractFromDate"`
+ContractTillDate time.Time `json: "contractTillDate"`
+ValueInRUB       int       `json: "valueInRUB"`
+InsuranceType    string    `json: "insuranceType"`
+InsuranceCompany string    `json: "insuranceCompany"`
+} `json: "sroInsuranceList"`
+SroInspectionList []struct {
+NumberPP             int       `json: "numberPP"`
+InspectionForm       string    `json: "inspectionForm"`
+EndDate              time.Time `json: "endDate"`
+Result               string    `json: "result"`
+DisciplinaryMeasures string    `json: "disciplinaryMeasures"`
+} `json: "sroInspectionList"`
+SroRightToPerformWork struct {
+CapitalConstructionRights   bool `json: "capitalConstructionRights"`
+EspeciallyDangerousRights   bool `json: "especiallyDangerousRights"`
+NuclearEnergyRights         bool `json: "nuclearEnergyRights"`
+SroHistoryOfRightStatusList []struct {
+NumberPP        int       `json: "numberPP"`
+RightStatusDate time.Time `json: "rightStatusDate"`
+RightStatus     string    `json: "rightStatus"`
+Reason          string    `json: "reason"`
+IsCurrent       bool      `json: "isCurrent"`
+} `json: "sroHistoryOfRightStatusList"`
+} `json: "sroRightToPerformWork"`
+} `json: "sroMemberList"`
+} `json: "sroInfo"`
+Subsidiaries struct {
+LegalEntityList []struct {
+Name    string `json: "name"`
+Country struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json:"country"`
+Address                string    `json: "address"`
+PhoneNumber            string    `json: "phoneNumber"`
+FaxNumber              string    `json: "faxNumber"`
+TaxNumber              string    `json: "taxNumber"`
+RegistrationNumber     string    `json: "registrationNumber"`
+StatisticalNumber      string    `json: "statisticalNumber"`
+Share                  int       `json: "share"`
+SharePercentDateFrom   time.Time `json: "sharePercentDateFrom"`
+SharePercentDateAsOf   time.Time `json: "sharePercentDateAsOf"`
+IsDirectSubsidiary     bool      `json:"isDirectSubsidiary"`
+IsUnderTrustManagement bool      `json: "isUnderTrustManagement"`
+} `json: "legalEntityList"`
+CompanyList []struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string    `json: "taxRegistrationReasonCode"`
+Share                     int       `json: "share"`
+SharePercentDateFrom      time.Time `json:"sharePercentDateFrom"`
+SharePercentDateAsOf      time.Time `json: "sharePercentDateAsOf"`
+IsDirectSubsidiary        bool      `json: "isDirectSubsidiary"`
+IsUnderTrustManagement    bool      `json: "isUnderTrustManagement"`
+} `json: "companyList"`
+} `json: "subsidiaries"`
+Trademarks struct {
+TrademarkList []struct {
+Number           string    `json: "number"`
+Word             string    `json: "word"`
+RegistrationDate time.Time `json: "registrationDate"`
+Duration         time.Time `json: "duration"`
+OwnershipType    string    `json: "ownershipType"`
+FileImage        struct {
+Extension  string `json: "extension"`
+FileName   string `json: "fileName"`
+FileData   string `json: "fileData"`
+FileLength int    `json: "fileLength"`
+} `json: "fileImage"`
+} `json: "trademarkList"`
+} `json: "trademarks"`
+UnionAssociations struct {
+CompanyList []struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string    `json: "taxRegistrationReasonCode"`
+Share                     int       `json: "share"`
+SharePercentDateFrom      time.Time `json:"sharePercentDateFrom"`
+SharePercentDateAsOf      time.Time `json: "sharePercentDateAsOf"`
+IsDirectUnion             bool      `json: "isDirectUnion"`
+IsUnderTrustManagement    bool      `json: "isUnderTrustManagement"`
+} `json: "companyList"`
+LegalEntityList []struct {
+Name    string `json: "name"`
+Country struct {
+Name string `json: "name"`
+Code string `json: "code"`
+} `json:"country"`
+Address                string    `json: "address"`
+PhoneNumber            string    `json: "phoneNumber"`
+FaxNumber              string    `json: "faxNumber"`
+TaxNumber              string    `json: "taxNumber"`
+RegistrationNumber     string    `json: "registrationNumber"`
+StatisticalNumber      string    `json: "statisticalNumber"`
+Share                  int       `json: "share"`
+SharePercentDateFrom   time.Time `json: "sharePercentDateFrom"`
+SharePercentDateAsOf   time.Time `json: "sharePercentDateAsOf"`
+IsDirectUnion          bool      `json:"isDirectUnion"`
+IsUnderTrustManagement bool      `json: "isUnderTrustManagement"`
+} `json: "legalEntityList"`
+} `json: "unionAssociations"`
+BadSectionKeyList []string `json: "badSectionKeyList"`
+} `json:"companyList"`
+CompanyBaseList []struct {
+CompanyID          string `json: "companyId"`
+Name               string `json: "name"`
+TaxNumber          string `json: "taxNumber"`
+RegistrationNumber string `json: "registrationNumber"`
+CaptionName        string `json: "captionName"`
+ShortName          string `json: "shortName"`
+InternationalName  string `json: "internationalName"`
+Country            struct {
+Code string `json: "code"`
+} `json: "country"`
+Status struct {
+IsActive bool `json: "isActive"`
+} `json: "status"`
+StatisticalNumber string `json: "statisticalNumber"`
+LegalForm         struct {
+ShortName string `json: "shortName"`
+Branch    bool   `json: "branch"`
+} `json: "legalForm"`
+CompanyType                    string `json: "companyType"`
+PrimaryActivityCode            string `json: "primaryActivityCode"`
+BusinessIdentificationNumber   string `json: "businessIdentificationNumber"`
+CodesInClassifiersAndRegisters struct {
+ClassifierList []struct {
+FullName  string    `json: "fullName"`
+Code      string    `json: "code"`
+ShortName string    `json: "shortName"`
+Value     string    `json: "value"`
+FromDate  time.Time `json: "fromDate"`
+TillDate  time.Time `json: "tillDate"`
+} `json: "classifierList"`
+} `json: "codesInClassifiersAndRegisters"`
+BusinessEntity      string `json: "businessEntity"`
+IsLargestTaxpayer   bool   `json: "isLargestTaxpayer"`
+FoundationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "foundationDateFloat"`
+LiquidationDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "liquidationDateFloat"`
+StatusDateFloat struct {
+Year  int       `json: "year"`
+Month int       `json: "month"`
+Day   int       `json: "day"`
+Date  time.Time `json: "date"`
+} `json: "statusDateFloat"`
+TaxRegistrationReasonCode string `json: "taxRegistrationReasonCode"`
+} `json: "companyBaseList"`
+Links []struct {
+FounderID            string `json: "founderId"`
+SubsidiaryID         string `json: "subsidiaryId"`
+SubsidiaryObjectType string `json: "subsidiaryObjectType"`
+Share                int    `json: "share"`
+} `json: "links"`
+} `json:"data"`
+RequestJSON string `json: "requestJson"`
+CommentRu   string `json: "commentRu"`
+CommentEn   string `json: "commentEn"`
+}
